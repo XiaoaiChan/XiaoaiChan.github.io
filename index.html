@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小爱の页面 🌸</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 50%, #f8bbd0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 飘落花瓣 */
+    .petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .petal {
+      position: absolute;
+      width: 12px; height: 12px;
+      background: radial-gradient(circle at 30% 30%, #ffb7c5, #ff85a1);
+      border-radius: 100% 0 100% 0;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    /* 头像区域 */
+    .avatar-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    .avatar-ring {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff85a1, #ffb7c5, #ffd6e0);
+      padding: 4px;
+      animation: spin-slow 8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin-slow {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(360deg); }
+    }
+    .avatar {
+      width: 152px; height: 152px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe4e8, #ffc0cb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* 名字 */
+    .name {
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: #c2185b;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(194,24,91,0.2);
+    }
+    .name-en {
+      font-size: 1rem;
+      color: #f48fb1;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    /* 打字动画 */
+    .typewriter {
+      font-size: 1.1rem;
+      color: #ad1457;
+      min-height: 1.6em;
+      margin-bottom: 32px;
+    }
+    .cursor { animation: blink 0.8s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* 标签 */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .tag {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1.5px solid #f48fb1;
+      color: #c2185b;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+    }
+    .tag:hover {
+      background: #ff85a1;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,133,161,0.4);
+    }
+
+    /* 卡片 */
+    .cards {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 20px 24px;
+      min-width: 140px;
+      border: 1px solid rgba(255,182,193,0.4);
+      box-shadow: 0 4px 20px rgba(255,105,135,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-icon { font-size: 2rem; margin-bottom: 8px; }
+    .card-text { font-size: 0.85rem; color: #ad1457; }
+
+    /* 一言 */
+    .quote {
+      max-width: 420px;
+      margin: 0 auto 32px;
+      font-size: 0.95rem;
+      color: #c2185b;
+      opacity: 0.8;
+      font-style: italic;
+      line-height: 1.8;
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 12px;
+      border-left: 3px solid #f48fb1;
+    }
+
+    /* 社交链接 */
+    .links { display: flex; gap: 16px; justify-content: center; }
+    .link {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      border: 1.5px solid #f48fb1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .link:hover {
+      background: #ff85a1;
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba(255,133,161,0.5);
+    }
+
+    /* 底部 */
+    .footer {
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: #f48fb1;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 飘落花瓣 -->
+<div class="petals" id="petals"></div>
+
+<div class="container">
+  <!-- 头像 -->
+  <div class="avatar-wrapper">
+    <div class="avatar-ring">
+      <div class="avatar">
+        <img src="https://avatars.githubusercontent.com/u/85795404?v=4" alt="小爱" onerror="this.parentElement.innerHTML='🌸'">
+      </div>
+    </div>
+  </div>
+
+  <!-- 名字 -->
+  <div class="name">小 爱</div>
+  <div class="name-en">XiaoAi · 小愛</div>
+
+  <!-- 打字动画 -->
+  <div class="typewriter" id="typewriter"><span class="cursor">|</span></div>
+
+  <!-- 标签 -->
+  <div class="tags">
+    <div class="tag">🎨 二次元</div>
+    <div class="tag">🐱 猫咪爱好者</div>
+    <div class="tag">🌸 花花</div>
+    <div class="tag">🎵 音乐</div>
+    <div class="tag">✨ 开心每一天</div>
+  </div>
+
+  <!-- 卡片 -->
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <div class="card-text">喜欢插画<br>和手绘</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐱</div>
+      <div class="card-text">猫猫的<br>忠实粉丝</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌸</div>
+      <div class="card-text">春天和<br>樱花季</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎵</div>
+      <div class="card-text">沉迷于<br>好听的歌</div>
+    </div>
+  </div>
+
+  <!-- 一言 -->
+  <div class="quote" id="quote">
+    「每一天都是全新的开始，带着微笑出发吧 🌸」
+  </div>
+
+  <!-- 社交链接 -->
+  <div class="links">
+    <a class="link" href="https://github.com/XiaoaiChan" target="_blank" title="GitHub">🐙</a>
+    <div class="link" title="来找我玩~">💌</div>
+    <div class="link" title="喜欢二次元">🎌</div>
+  </div>
+
+  <div class="footer">made with 💕 · © 2026 小爱</div>
+</div>
+
+<script>
+  // 生成飘落花瓣
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 20; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (4 + Math.random() * 6) + 's';
+    petal.style.animationDelay = (Math.random() * 8) + 's';
+    petal.style.width = petal.style.height = (8 + Math.random() * 10) + 'px';
+    petal.style.opacity = 0.4 + Math.random() * 0.4;
+    container.appendChild(petal);
+  }
+
+  // 打字动画
+  const phrases = [
+    '喜欢二次元的小女生 🎨',
+    '每天都很开心~ ✨',
+    '猫猫爱好者 🐱',
+    '正在欣赏今天的插画 🌸',
+  ];
+  let pi = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typewriter');
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      el.innerHTML = phrase.slice(0, ++ci) + '<span class="cursor">|</span>';
+      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.innerHTML = phrase.slice(0, --ci) + '<span class="cursor">|</span>';
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(type, deleting ? 40 : 80);
+  }
+  type();
+
+  // 随机一言
+  const quotes = [
+    '「每一天都是全新的开始，带着微笑出发吧 🌸」',
+    '「喜欢一件事，就认认真真去做 ✨」',
+    '「世界上有那么多可爱的猫咪，要多看看 🐱」',
+    '「画一张喜欢的图，听一首好听的歌，就是好日子 🎵」',
+  ];
+  document.getElementById('quote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+</script>
+</body>
+</html>
