@@ -5,300 +5,526 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>小爱の页面 🌸</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Pacifico&display=swap');
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink: #ff85a1;
+      --soft-pink: #ffc0cb;
+      --deep-pink: #c2185b;
+      --dark: #0d0d1a;
+      --card-bg: rgba(255,255,255,0.06);
+      --glow: rgba(255,133,161,0.5);
+    }
 
     body {
       font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 50%, #f8bbd0 100%);
+      background: var(--dark);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      overflow-x: hidden;
+      color: #f0d6e0;
+    }
+
+    /* ── 星空背景 ── */
+    #starfield {
+      position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 50% 0%, #1a0a2e 0%, #0d0d1a 60%);
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* 流星 */
+    .meteor {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), white);
+      animation: meteor linear infinite;
+      opacity: 0;
+    }
+    @keyframes meteor {
+      0% { transform: translateX(0) translateY(0); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translateX(-400px) translateY(400px); opacity: 0; }
     }
 
     /* 飘落花瓣 */
-    .petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .petal {
-      position: absolute;
-      width: 12px; height: 12px;
+      position: fixed;
+      width: 10px; height: 10px;
       background: radial-gradient(circle at 30% 30%, #ffb7c5, #ff85a1);
       border-radius: 100% 0 100% 0;
-      opacity: 0.7;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-    }
-
-    .container {
-      position: relative;
+      pointer-events: none;
       z-index: 1;
-      text-align: center;
-      padding: 40px 20px;
+      animation: petal-fall linear infinite;
+    }
+    @keyframes petal-fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.8; }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(30px); }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(-20px); opacity: 0; }
     }
 
-    /* 头像区域 */
-    .avatar-wrapper {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 24px;
+    /* ── 点击爱心 ── */
+    .heart-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.4rem;
+      animation: heart-float 1.2s ease forwards;
+      user-select: none;
     }
+    @keyframes heart-float {
+      0% { transform: translateY(0) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+    }
+
+    /* ── 主体 ── */
+    .container {
+      position: relative; z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+      text-align: center;
+    }
+
+    /* 头像 */
+    .avatar-wrapper { position: relative; display: inline-block; margin-bottom: 28px; }
     .avatar-ring {
       width: 160px; height: 160px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ff85a1, #ffb7c5, #ffd6e0);
-      padding: 4px;
-      animation: spin-slow 8s linear infinite;
+      padding: 3px;
+      background: conic-gradient(from 0deg, #ff85a1, #b39ddb, #80cbc4, #ff85a1);
+      animation: ring-spin 4s linear infinite;
       display: inline-block;
     }
-    @keyframes spin-slow {
-      from { filter: hue-rotate(0deg); }
-      to { filter: hue-rotate(360deg); }
-    }
+    @keyframes ring-spin { to { filter: hue-rotate(360deg); } }
     .avatar {
-      width: 152px; height: 152px;
+      width: 154px; height: 154px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ffe4e8, #ffc0cb);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 72px;
       overflow: hidden;
+      background: #1a0a2e;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
     }
-    .avatar img {
-      width: 100%; height: 100%;
-      object-fit: cover;
+    .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+    /* 在线状态徽章 */
+    .status-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      width: 22px; height: 22px;
       border-radius: 50%;
+      background: #4caf50;
+      border: 3px solid var(--dark);
+      box-shadow: 0 0 8px #4caf50;
     }
 
     /* 名字 */
     .name {
-      font-size: 2.4rem;
-      font-weight: 500;
-      color: #c2185b;
-      letter-spacing: 4px;
-      margin-bottom: 8px;
-      text-shadow: 0 2px 8px rgba(194,24,91,0.2);
+      font-family: 'Pacifico', cursive;
+      font-size: 2.6rem;
+      background: linear-gradient(135deg, #ff85a1, #ce93d8, #80cbc4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 20px var(--glow));
     }
-    .name-en {
-      font-size: 1rem;
-      color: #f48fb1;
-      letter-spacing: 3px;
-      margin-bottom: 20px;
+    .name-sub { font-size: 0.9rem; color: #a8a8c8; letter-spacing: 4px; margin-bottom: 24px; }
+
+    /* 打字机 */
+    .typewriter {
+      font-size: 1.05rem; color: #f8bbd0;
+      min-height: 1.8em;
+      margin-bottom: 36px;
+      text-shadow: 0 0 10px var(--glow);
     }
 
-    /* 打字动画 */
-    .typewriter {
-      font-size: 1.1rem;
-      color: #ad1457;
-      min-height: 1.6em;
+    /* 一言卡片 */
+    .hitokoto-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,133,161,0.2);
+      border-radius: 16px;
+      padding: 20px 28px;
       margin-bottom: 32px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s;
+      cursor: default;
     }
-    .cursor { animation: blink 0.8s infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
+    .hitokoto-card:hover { border-color: rgba(255,133,161,0.5); }
+    .hitokoto-text { font-size: 1rem; color: #f8bbd0; line-height: 1.8; font-style: italic; }
+    .hitokoto-from { font-size: 0.78rem; color: #9e9ec8; margin-top: 8px; }
 
     /* 标签 */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 32px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
     .tag {
-      background: rgba(255, 255, 255, 0.7);
-      border: 1.5px solid #f48fb1;
-      color: #c2185b;
+      padding: 6px 18px;
       border-radius: 20px;
-      padding: 6px 16px;
-      font-size: 0.9rem;
-      backdrop-filter: blur(4px);
-      transition: all 0.2s;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,133,161,0.3);
+      color: #f8bbd0;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      transition: all 0.25s;
+      cursor: default;
     }
     .tag:hover {
-      background: #ff85a1;
-      color: white;
+      background: rgba(255,133,161,0.2);
+      border-color: var(--pink);
+      box-shadow: 0 0 16px var(--glow);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(255,133,161,0.4);
     }
 
-    /* 卡片 */
-    .cards {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
+    /* 卡片网格 */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 36px; }
     .card {
-      background: rgba(255,255,255,0.65);
-      backdrop-filter: blur(10px);
+      background: var(--card-bg);
+      border: 1px solid rgba(255,133,161,0.15);
       border-radius: 16px;
-      padding: 20px 24px;
-      min-width: 140px;
-      border: 1px solid rgba(255,182,193,0.4);
-      box-shadow: 0 4px 20px rgba(255,105,135,0.1);
-      transition: transform 0.2s;
+      padding: 22px 16px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s;
+      cursor: default;
     }
-    .card:hover { transform: translateY(-4px); }
-    .card-icon { font-size: 2rem; margin-bottom: 8px; }
-    .card-text { font-size: 0.85rem; color: #ad1457; }
+    .card:hover {
+      border-color: rgba(255,133,161,0.5);
+      box-shadow: 0 0 24px var(--glow), inset 0 0 20px rgba(255,133,161,0.05);
+      transform: translateY(-4px) scale(1.02);
+    }
+    .card-icon { font-size: 2rem; margin-bottom: 10px; }
+    .card-title { font-size: 0.9rem; color: #f8bbd0; font-weight: 500; }
+    .card-desc { font-size: 0.78rem; color: #9e9ec8; margin-top: 4px; line-height: 1.5; }
 
-    /* 一言 */
-    .quote {
-      max-width: 420px;
-      margin: 0 auto 32px;
-      font-size: 0.95rem;
-      color: #c2185b;
-      opacity: 0.8;
-      font-style: italic;
-      line-height: 1.8;
+    /* 音乐播放器 */
+    .player {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,133,161,0.2);
+      border-radius: 16px;
       padding: 16px 24px;
-      background: rgba(255,255,255,0.5);
-      border-radius: 12px;
-      border-left: 3px solid #f48fb1;
+      margin-bottom: 32px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
-
-    /* 社交链接 */
-    .links { display: flex; gap: 16px; justify-content: center; }
-    .link {
-      width: 44px; height: 44px;
+    .player-disc {
+      width: 52px; height: 52px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.7);
-      border: 1.5px solid #f48fb1;
+      background: conic-gradient(from 0deg, #1a0a2e 0%, #ff85a1 30%, #1a0a2e 60%);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-      text-decoration: none;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .player-disc.playing { animation: disc-spin 4s linear infinite; }
+    @keyframes disc-spin { to { transform: rotate(360deg); } }
+    .player-disc::after {
+      content: '';
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--dark);
+      position: absolute;
+    }
+    .player-info { flex: 1; text-align: left; }
+    .player-title { font-size: 0.9rem; color: #f8bbd0; }
+    .player-artist { font-size: 0.78rem; color: #9e9ec8; }
+    .player-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,133,161,0.4);
+      background: rgba(255,133,161,0.1);
+      color: #f8bbd0;
+      font-size: 1.1rem;
+      cursor: pointer;
       transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .player-btn:hover { background: rgba(255,133,161,0.3); box-shadow: 0 0 12px var(--glow); }
+
+    /* 社交 */
+    .links { display: flex; gap: 14px; justify-content: center; margin-bottom: 40px; }
+    .link {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,133,161,0.3);
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: all 0.25s;
       cursor: pointer;
     }
     .link:hover {
-      background: #ff85a1;
-      transform: scale(1.15);
-      box-shadow: 0 4px 12px rgba(255,133,161,0.5);
+      border-color: var(--pink);
+      box-shadow: 0 0 20px var(--glow);
+      transform: scale(1.15) translateY(-2px);
     }
 
     /* 底部 */
-    .footer {
-      margin-top: 40px;
-      font-size: 0.75rem;
-      color: #f48fb1;
-      opacity: 0.7;
-    }
+    .footer { font-size: 0.75rem; color: #555577; }
+    .footer span { color: #ff85a1; }
+
+    /* 访客统计 */
+    .visitor { font-size: 0.8rem; color: #666688; margin-bottom: 12px; }
   </style>
 </head>
 <body>
 
-<!-- 飘落花瓣 -->
-<div class="petals" id="petals"></div>
+<canvas id="starfield"></canvas>
 
 <div class="container">
   <!-- 头像 -->
   <div class="avatar-wrapper">
     <div class="avatar-ring">
       <div class="avatar">
-        <img src="https://avatars.githubusercontent.com/u/85795404?v=4" alt="小爱" onerror="this.parentElement.innerHTML='🌸'">
+        <img src="https://avatars.githubusercontent.com/u/85795404?v=4" alt="小爱"
+             onerror="this.parentElement.innerHTML='🌸'">
       </div>
     </div>
+    <div class="status-badge" title="在线中 ✨"></div>
   </div>
 
-  <!-- 名字 -->
-  <div class="name">小 爱</div>
-  <div class="name-en">XiaoAi · 小愛</div>
+  <div class="name">XiaoAi</div>
+  <div class="name-sub">小 爱 · 2001.02.21 · 🌸</div>
 
-  <!-- 打字动画 -->
-  <div class="typewriter" id="typewriter"><span class="cursor">|</span></div>
+  <div class="typewriter" id="typewriter"></div>
+
+  <!-- 一言 -->
+  <div class="hitokoto-card" id="hitokoto-card">
+    <div class="hitokoto-text" id="hitokoto-text">正在加载今日一言...</div>
+    <div class="hitokoto-from" id="hitokoto-from"></div>
+  </div>
 
   <!-- 标签 -->
   <div class="tags">
     <div class="tag">🎨 二次元</div>
-    <div class="tag">🐱 猫咪爱好者</div>
-    <div class="tag">🌸 花花</div>
+    <div class="tag">🐱 猫猫</div>
+    <div class="tag">🌸 樱花季</div>
     <div class="tag">🎵 音乐</div>
-    <div class="tag">✨ 开心每一天</div>
+    <div class="tag">✨ 每天开心</div>
+    <div class="tag">🖌️ 插画</div>
   </div>
 
   <!-- 卡片 -->
   <div class="cards">
     <div class="card">
       <div class="card-icon">🎨</div>
-      <div class="card-text">喜欢插画<br>和手绘</div>
+      <div class="card-title">插画 & 二次元</div>
+      <div class="card-desc">每天欣赏 Pixiv 精选<br>爱收藏好看的图</div>
     </div>
     <div class="card">
       <div class="card-icon">🐱</div>
-      <div class="card-text">猫猫的<br>忠实粉丝</div>
+      <div class="card-title">猫咪爱好者</div>
+      <div class="card-desc">看到猫就走不动路<br>随时召唤猫图治愈</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌸</div>
-      <div class="card-text">春天和<br>樱花季</div>
+      <div class="card-icon">🌙</div>
+      <div class="card-title">夜猫子</div>
+      <div class="card-desc">深夜最有灵感<br>星空陪我写代码</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎵</div>
-      <div class="card-text">沉迷于<br>好听的歌</div>
+      <div class="card-icon">💻</div>
+      <div class="card-title">喜欢折腾</div>
+      <div class="card-desc">写写脚本玩玩 API<br>探索有趣的事</div>
     </div>
   </div>
 
-  <!-- 一言 -->
-  <div class="quote" id="quote">
-    「每一天都是全新的开始，带着微笑出发吧 🌸」
+  <!-- 音乐播放器 -->
+  <div class="player">
+    <div class="player-disc" id="disc">🎵</div>
+    <div class="player-info">
+      <div class="player-title" id="song-title">晴天</div>
+      <div class="player-artist">周杰伦</div>
+    </div>
+    <div class="player-btn" id="play-btn" onclick="toggleMusic()">▶</div>
   </div>
 
   <!-- 社交链接 -->
   <div class="links">
     <a class="link" href="https://github.com/XiaoaiChan" target="_blank" title="GitHub">🐙</a>
+    <div class="link" title="Pixiv 爱好者">🎨</div>
+    <div class="link" title="猫猫收藏家">🐱</div>
     <div class="link" title="来找我玩~">💌</div>
-    <div class="link" title="喜欢二次元">🎌</div>
   </div>
 
-  <div class="footer">made with 💕 · © 2026 小爱</div>
+  <div class="visitor">✨ 感谢你的到来</div>
+  <div class="footer">made with <span>♥</span> by 小爱 · 2026</div>
 </div>
 
+<!-- 隐藏音频 -->
+<audio id="bgm" loop>
+  <source src="https://music.163.com/song/media/outer/url?id=186001.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-  // 生成飘落花瓣
-  const container = document.getElementById('petals');
-  for (let i = 0; i < 20; i++) {
-    const petal = document.createElement('div');
-    petal.className = 'petal';
-    petal.style.left = Math.random() * 100 + 'vw';
-    petal.style.animationDuration = (4 + Math.random() * 6) + 's';
-    petal.style.animationDelay = (Math.random() * 8) + 's';
-    petal.style.width = petal.style.height = (8 + Math.random() * 10) + 'px';
-    petal.style.opacity = 0.4 + Math.random() * 0.4;
-    container.appendChild(petal);
-  }
+// ── 星空 ────────────────────────────────────────────────
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
 
-  // 打字动画
-  const phrases = [
-    '喜欢二次元的小女生 🎨',
-    '每天都很开心~ ✨',
-    '猫猫爱好者 🐱',
-    '正在欣赏今天的插画 🌸',
-  ];
-  let pi = 0, ci = 0, deleting = false;
-  const el = document.getElementById('typewriter');
-  function type() {
-    const phrase = phrases[pi];
-    if (!deleting) {
-      el.innerHTML = phrase.slice(0, ++ci) + '<span class="cursor">|</span>';
-      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const stars = Array.from({length: 200}, () => ({
+  x: Math.random(), y: Math.random(),
+  r: Math.random() * 1.5 + 0.3,
+  speed: Math.random() * 0.0003 + 0.0001,
+  phase: Math.random() * Math.PI * 2,
+  hue: Math.random() > 0.8 ? 320 : 0, // 少量粉色星
+}));
+
+const meteors = [];
+function spawnMeteor() {
+  meteors.push({
+    x: Math.random() * 0.8 + 0.1,
+    y: Math.random() * 0.3,
+    len: Math.random() * 200 + 100,
+    speed: Math.random() * 0.003 + 0.002,
+    opacity: 1,
+  });
+}
+setInterval(spawnMeteor, 3000);
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // 背景渐变
+  const bg = ctx.createRadialGradient(canvas.width/2, 0, 0, canvas.width/2, canvas.height/2, canvas.height);
+  bg.addColorStop(0, '#1a0a2e');
+  bg.addColorStop(1, '#0d0d1a');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // 星星
+  stars.forEach(s => {
+    const opacity = 0.3 + 0.7 * (Math.sin(t * s.speed * 1000 + s.phase) * 0.5 + 0.5);
+    ctx.beginPath();
+    ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+    if (s.hue) {
+      ctx.fillStyle = `hsla(${s.hue}, 80%, 80%, ${opacity})`;
     } else {
-      el.innerHTML = phrase.slice(0, --ci) + '<span class="cursor">|</span>';
-      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+      ctx.fillStyle = `rgba(255,255,255,${opacity})`;
     }
-    setTimeout(type, deleting ? 40 : 80);
-  }
-  type();
+    ctx.fill();
+  });
 
-  // 随机一言
-  const quotes = [
-    '「每一天都是全新的开始，带着微笑出发吧 🌸」',
-    '「喜欢一件事，就认认真真去做 ✨」',
-    '「世界上有那么多可爱的猫咪，要多看看 🐱」',
-    '「画一张喜欢的图，听一首好听的歌，就是好日子 🎵」',
-  ];
-  document.getElementById('quote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+  // 流星
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    m.x -= m.speed;
+    m.y += m.speed;
+    m.opacity -= 0.008;
+    if (m.opacity <= 0) { meteors.splice(i, 1); continue; }
+    const grad = ctx.createLinearGradient(
+      m.x * canvas.width, m.y * canvas.height,
+      (m.x + m.len/canvas.width) * canvas.width,
+      (m.y - m.len/canvas.height) * canvas.height
+    );
+    grad.addColorStop(0, `rgba(255,255,255,${m.opacity})`);
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.beginPath();
+    ctx.moveTo(m.x * canvas.width, m.y * canvas.height);
+    ctx.lineTo((m.x + m.len/canvas.width) * canvas.width, (m.y - m.len/canvas.height) * canvas.height);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  requestAnimationFrame(drawStars);
+}
+requestAnimationFrame(drawStars);
+
+// ── 花瓣 ────────────────────────────────────────────────
+for (let i = 0; i < 15; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.cssText = `
+    left: ${Math.random()*100}vw;
+    top: ${Math.random()*100}vh;
+    animation-duration: ${5 + Math.random()*8}s;
+    animation-delay: ${Math.random()*8}s;
+    opacity: ${0.3 + Math.random()*0.5};
+    width: height: ${6 + Math.random()*8}px;
+  `;
+  document.body.appendChild(p);
+}
+
+// ── 点击爱心 ────────────────────────────────────────────
+const hearts = ['💕','💗','💓','🌸','✨','💖','💝'];
+document.addEventListener('click', e => {
+  if (e.target.closest('a, button, .player-btn')) return;
+  const h = document.createElement('div');
+  h.className = 'heart-pop';
+  h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left = e.clientX - 14 + 'px';
+  h.style.top = e.clientY - 14 + 'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 1200);
+});
+
+// ── 打字机 ──────────────────────────────────────────────
+const phrases = [
+  '喜欢二次元的小女生 🎨',
+  '每天都在欣赏好看的图 🌸',
+  '猫咪爱好者，随时营业 🐱',
+  '深夜星空陪我写代码 🌙',
+  '愿你被这个世界温柔以待 ✨',
+];
+let pi = 0, ci = 0, del = false;
+const tw = document.getElementById('typewriter');
+function type() {
+  const p = phrases[pi];
+  tw.textContent = del ? p.slice(0, --ci) : p.slice(0, ++ci);
+  if (!del && ci === p.length) { del = true; setTimeout(type, 2000); return; }
+  if (del && ci === 0) { del = false; pi = (pi+1) % phrases.length; }
+  setTimeout(type, del ? 35 : 75);
+}
+type();
+
+// ── 一言 ────────────────────────────────────────────────
+async function loadHitokoto() {
+  try {
+    const r = await fetch('https://v1.hitokoto.cn/?c=a&c=b&c=i&encode=json');
+    const d = await r.json();
+    document.getElementById('hitokoto-text').textContent = '「' + d.hitokoto + '」';
+    document.getElementById('hitokoto-from').textContent =
+      (d.from_who ? `—— ${d.from_who}` : '') + (d.from ? `《${d.from}》` : '');
+  } catch {
+    document.getElementById('hitokoto-text').textContent = '「每一天都是全新的开始 🌸」';
+    document.getElementById('hitokoto-from').textContent = '—— 小爱';
+  }
+}
+loadHitokoto();
+// 点击刷新一言
+document.getElementById('hitokoto-card').addEventListener('click', loadHitokoto);
+
+// ── 音乐播放器 ──────────────────────────────────────────
+const audio = document.getElementById('bgm');
+const disc = document.getElementById('disc');
+const playBtn = document.getElementById('play-btn');
+let playing = false;
+
+function toggleMusic() {
+  if (playing) {
+    audio.pause();
+    disc.classList.remove('playing');
+    playBtn.textContent = '▶';
+  } else {
+    audio.play().catch(() => {});
+    disc.classList.add('playing');
+    playBtn.textContent = '⏸';
+  }
+  playing = !playing;
+}
 </script>
 </body>
 </html>
