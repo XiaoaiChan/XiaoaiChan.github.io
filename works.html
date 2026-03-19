@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>作品 & 收藏 🎨</title>
+  <title>喜欢的东西 🎨</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Pacifico&display=swap');
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,30 +36,17 @@
     .section-label { font-size: 0.85rem; color: var(--pink); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
     .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,133,161,0.3), transparent); }
 
-    /* 画师卡片 */
-    .artist-grid { display: grid; gap: 14px; margin-bottom: 40px; }
-    .artist-card {
+    /* 风格卡片 */
+    .style-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 40px; }
+    .style-card {
       background: var(--card-bg); border: 1px solid rgba(255,133,161,0.15); border-radius: 16px;
-      padding: 22px 24px; backdrop-filter: blur(12px);
-      display: flex; align-items: center; gap: 18px;
-      transition: all 0.3s; text-decoration: none; color: inherit;
+      padding: 24px 20px; backdrop-filter: blur(12px); text-align: center;
+      transition: all 0.3s;
     }
-    .artist-card:hover { border-color: rgba(255,133,161,0.5); box-shadow: 0 0 24px var(--glow); transform: translateY(-3px); }
-    .artist-avatar {
-      width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(255,133,161,0.3), rgba(179,157,219,0.3));
-      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
-      border: 1px solid rgba(255,133,161,0.2);
-    }
-    .artist-info { flex: 1; }
-    .artist-name { font-size: 1rem; color: #f8bbd0; font-weight: 500; margin-bottom: 4px; }
-    .artist-style { font-size: 0.82rem; color: #9e9ec8; margin-bottom: 8px; line-height: 1.5; }
-    .artist-link { font-size: 0.78rem; color: rgba(255,133,161,0.7); display: flex; align-items: center; gap: 4px; }
-    .artist-badge {
-      padding: 3px 10px; border-radius: 10px; font-size: 0.72rem;
-      background: rgba(255,133,161,0.1); border: 1px solid rgba(255,133,161,0.2);
-      color: #f8bbd0; flex-shrink: 0;
-    }
+    .style-card:hover { border-color: rgba(255,133,161,0.4); box-shadow: 0 0 20px rgba(255,133,161,0.1); transform: translateY(-4px); }
+    .style-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .style-name { font-size: 0.95rem; color: #f8bbd0; font-weight: 500; margin-bottom: 6px; }
+    .style-desc { font-size: 0.8rem; color: #9e9ec8; line-height: 1.6; }
 
     /* Pixiv 推荐区 */
     .pixiv-section { background: var(--card-bg); border: 1px solid rgba(255,133,161,0.15); border-radius: 16px; padding: 28px; backdrop-filter: blur(12px); }
@@ -95,52 +82,33 @@
 
 <div class="container">
   <div class="page-title">
-    <h1>作品 & 收藏</h1>
-    <p>精选画师 · Pixiv 日榜 · 二次元美图</p>
+    <h1>喜欢的东西</h1>
+    <p>插画风格 · 二次元 · 日常收藏</p>
   </div>
 
-  <div class="section-label">🎨 精选画师</div>
+  <div class="section-label">🎨 喜欢的插画风格</div>
 
-  <div class="artist-grid">
-    <a class="artist-card" href="https://www.pixiv.net/users/5610144" target="_blank">
-      <div class="artist-avatar">🌙</div>
-      <div class="artist-info">
-        <div class="artist-name">時雨羽衣</div>
-        <div class="artist-style">柔美少女风，色彩温柔如梦境。笔触细腻，光影之间藏着故事。</div>
-        <div class="artist-link">✦ Pixiv →</div>
-      </div>
-      <div class="artist-badge">最爱</div>
-    </a>
-
-    <a class="artist-card" href="https://www.pixiv.net/users/490219" target="_blank">
-      <div class="artist-avatar">🍭</div>
-      <div class="artist-info">
-        <div class="artist-name">fuzichoco</div>
-        <div class="artist-style">甜美可爱风格，色彩饱满跳跃。看一眼就会心情变好的那种。</div>
-        <div class="artist-link">✦ Pixiv →</div>
-      </div>
-      <div class="artist-badge">推荐</div>
-    </a>
-
-    <a class="artist-card" href="https://www.pixiv.net/users/1515598" target="_blank">
-      <div class="artist-avatar">✨</div>
-      <div class="artist-info">
-        <div class="artist-name">Ryota-H</div>
-        <div class="artist-style">精致写实风，细节到令人窒息。画面质感像真实的光线打在皮肤上。</div>
-        <div class="artist-link">✦ Pixiv →</div>
-      </div>
-      <div class="artist-badge">收藏</div>
-    </a>
-
-    <a class="artist-card" href="https://www.pixiv.net/users/65491" target="_blank">
-      <div class="artist-avatar">🌿</div>
-      <div class="artist-info">
-        <div class="artist-name">neco</div>
-        <div class="artist-style">清新日系，简约不简单。带着淡淡的文艺气质，像春日午后的一杯茶。</div>
-        <div class="artist-link">✦ Pixiv →</div>
-      </div>
-      <div class="artist-badge">清新</div>
-    </a>
+  <div class="style-grid">
+    <div class="style-card">
+      <div class="style-icon">🌙</div>
+      <div class="style-name">柔美少女风</div>
+      <div class="style-desc">色彩温柔如梦境，笔触细腻，光影之间藏着故事</div>
+    </div>
+    <div class="style-card">
+      <div class="style-icon">🍭</div>
+      <div class="style-name">甜美可爱风</div>
+      <div class="style-desc">色彩饱满跳跃，看一眼就会心情变好的那种</div>
+    </div>
+    <div class="style-card">
+      <div class="style-icon">✨</div>
+      <div class="style-name">精致写实风</div>
+      <div class="style-desc">细节到令人窒息，画面质感像真实光线打在皮肤上</div>
+    </div>
+    <div class="style-card">
+      <div class="style-icon">🌿</div>
+      <div class="style-name">清新日系风</div>
+      <div class="style-desc">简约不简单，带着淡淡文艺气质，像春日午后的一杯茶</div>
+    </div>
   </div>
 
   <div class="section-label">🌟 今日 Pixiv 精选</div>
