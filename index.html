@@ -26,6 +26,20 @@
       color: #f0d6e0;
     }
 
+    /* ── 导航栏 ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,13,26,0.7); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,133,161,0.15);
+      padding: 0 24px; height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Pacifico', cursive; font-size: 1.2rem; color: var(--pink); text-decoration: none; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a { padding: 6px 16px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; color: #a8a8c8; transition: all 0.2s; }
+    .nav-links a:hover { color: #f8bbd0; background: rgba(255,133,161,0.1); }
+    .nav-links a.active { color: var(--pink); background: rgba(255,133,161,0.15); }
+
     /* ── 星空背景 ── */
     #starfield {
       position: fixed; inset: 0; z-index: 0;
@@ -91,7 +105,7 @@
       position: relative; z-index: 2;
       max-width: 700px;
       margin: 0 auto;
-      padding: 60px 20px 80px;
+      padding: 80px 20px 80px;
       text-align: center;
     }
 
@@ -277,6 +291,16 @@
 <body>
 
 <canvas id="starfield"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">XiaoAi 🌸</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">首页</a>
+    <a href="about.html">关于</a>
+    <a href="works.html">作品</a>
+    <a href="diary.html">日记</a>
+  </div>
+</nav>
 
 <div class="container">
   <!-- 头像 -->
